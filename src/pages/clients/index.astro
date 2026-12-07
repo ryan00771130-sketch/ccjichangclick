@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+
+const clients = [
+  { name: 'Clash Verge Rev', slug: 'clash-verge-rev-ccjichang-2027', platform: 'Windows / macOS / Linux', core: 'Mihomo', dl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases', desc: '桌面端首选开源客户端，支持 Rule 规则分流与 TUN 虚拟网卡接管终端流量。' },
+  { name: 'Shadowrocket（小火箭）', slug: 'shadowrocket-ccjichang-2027', platform: 'iOS / iPadOS / macOS', core: '自研内核', dl: 'https://apps.apple.com/us/app/shadowrocket/id932747118', desc: 'iOS 必备客户端，配合美区/港区 Apple ID 正版购买，全局路由设为「配置」即可自动分流。' },
+  { name: 'Clash Meta for Android', slug: 'clash-meta-android-ccjichang-2027', platform: 'Android / TV', core: 'Mihomo', dl: 'https://github.com/MetaCubeX/ClashMetaForAndroid/releases', desc: '安卓手机与电视端首选，全面兼容 VLESS/Trojan/Hysteria2 协议，支持分应用代理。' },
+  { name: 'Mihomo Party', slug: 'mihomo-party-ccjichang-2027', platform: 'Windows / macOS / Linux', core: 'Mihomo', dl: 'https://github.com/mihomo-party-org/mihomo-party/releases', desc: '界面现代、开箱即用，内置可视化覆写规则与连接实时监控面板。' },
+  { name: 'v2rayN', slug: 'v2rayn-ccjichang-2027', platform: 'Windows / Linux', core: 'Xray / sing-box', dl: 'https://github.com/2dust/v2rayN/releases', desc: '轻量级老牌桌面客户端，适合习惯传统节点列表与单节点真连接延迟测试的用户。' },
+  { name: 'Stash / Quantumult X', slug: 'stash-ccjichang-2027', platform: 'iOS / iPadOS / macOS', core: 'Clash / 脚本引擎', dl: 'https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349', desc: '适合需要自定义重写与精细化 AI/流媒体策略组的 iOS 进阶用户。' },
+];
+---
+
+<BaseLayout
+  title={`客户端教程：2027全平台主流客户端独立长文指南与官方下载 - ${SITE_CONFIG.name}`}
+  description="CC机场测速站整理的6大主流代理客户端独立深度教程，包含官方GitHub/App Store下载外链与TUN分流调优。"
+>
+  <main style="max-width:1100px;margin:0 auto;padding:4.5rem 1.25rem 4rem;">
+    <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+      <a href="/" style="color:var(--muted);">首页</a> › <span>客户端教程</span>
+    </nav>
+
+    <header style="margin-bottom:2rem;">
+      <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;">2027 全平台主流客户端独立教程与官方下载</h1>
+      <p style="color:var(--muted);margin:0;max-width:760px;line-height:1.7;">
+        每款客户端均配有 3000 字独立配置长文教程与官方正版下载外链，涵盖订阅导入、TUN 模式与晚高峰测速调优。
+      </p>
+    </header>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;">
+      {clients.map((c) => (
+        <article style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.45rem;">
+              <h2 style="font-size:1.15rem;margin:0;font-weight:700;">{c.name}</h2>
+              <span style="font-size:0.76rem;padding:0.18rem 0.5rem;border-radius:4px;background:#EFF6FF;color:#0369A1;font-weight:600;">{c.core}</span>
+            </div>
+            <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem;">支持平台：{c.platform}</div>
+            <p style="font-size:0.9rem;color:var(--text);line-height:1.68;margin:0 0 1rem;">{c.desc}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.85rem;border-top:1px solid var(--border);gap:0.65rem;">
+            <a href={`/articles/${c.slug}/`} style="font-size:0.86rem;font-weight:600;color:var(--accent);">阅读 3000 字教程 →</a>
+            <a href={c.dl} target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;color:var(--muted);">官方下载 ↗</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>

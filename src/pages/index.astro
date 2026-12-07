@@ -1,0 +1,171 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../site.config';
+import { CC_REVIEWS } from '../data/pillar';
+
+const allPosts = await getCollection('posts');
+const sxPost = allPosts.find((p) => p.id.startsWith('shenxing-jiasu'));
+const otherPosts = allPosts.filter((p) => !p.id.startsWith('shenxing-jiasu')).slice(0, 5);
+const featuredPosts = sxPost ? [sxPost, ...otherPosts] : allPosts.slice(0, 6);
+---
+
+<BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description}>
+  <div style="display:grid;grid-template-columns:1fr 260px;gap:2.5rem;align-items:start;">
+    <div style="min-width:0;max-width:760px;">
+      <section id="sec-intro" style="margin-bottom:2rem;">
+        <h1 style="font-size:2rem;font-weight:800;margin:0 0 0.75rem;letter-spacing:-0.02em;">{SITE_CONFIG.title}</h1>
+        <p style="color:var(--muted);margin-bottom:1rem;">
+          CC机场测速站坚持「不看白天跑分图、只测晚高峰真实吞吐」的评测准则。在 2027 年的跨境网络环境下，国内三大运营商（电信、联通、移动）在每天 20:00 至 23:00 的国际出口拥塞程度截然不同。为了给出具备真实参考价值的榜单，我们在华东电信 500M、华北联通 300M 与华南移动 300M 三网宽带环境下，对入库机场进行了连续七天的自动化采样。
+        </p>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">
+          测试指标涵盖四个核心维度：第一是 ICMP 与 TCP 握手延迟（Ping 与 TTFB），衡量网页首字节打开速度；第二是单线程与多线程吞吐量，直接决定 YouTube 4K 60fps 与大型镜像拉取是否卡顿；第三是晚高峰连续丢包率，决定 SSH 长连接与视频会议是否断流；第四是原生 IP 与流媒体/AI 解锁稳定性。下文将先呈现 15 家实测总表，随后逐家拆解具体数据与套餐性价比。
+        </p>
+      </section>
+
+      <section id="sec-table" style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 0.75rem;">1. 15 家机场晚高峰延迟、丢包与价格总表</h2>
+        <div class="cc-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>顺位</th>
+                <th>机场</th>
+                <th>三网延迟</th>
+                <th>晚高峰单线程</th>
+                <th>月付起价</th>
+                <th>优惠码</th>
+                <th>官网</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CC_REVIEWS.map((p) => (
+                <tr style={p.rank === 1 ? 'background:#F0F9FF;' : ''}>
+                  <td>#{p.rank}</td>
+                  <td>
+                    <a href={`#brand-${p.slug}`} style="font-weight:600;">{p.name}</a>
+                    {p.rank === 1 && <span style="margin-left:0.35rem;font-size:0.72rem;background:var(--accent);color:#fff;padding:0.1rem 0.4rem;border-radius:999px;">首选</span>}
+                  </td>
+                  <td style="font-size:0.84rem;color:var(--muted);">{p.ping}</td>
+                  <td style="white-space:nowrap;font-weight:600;">{p.bw}</td>
+                  <td style="white-space:nowrap;">{p.monthly}</td>
+                  <td>{p.promo || '—'}</td>
+                  <td style="white-space:nowrap;"><a href={`/go/p-${p.rank}`} rel="nofollow sponsored noopener noreferrer" target="_blank" style="color:var(--accent);font-weight:600;">直达 →</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-reviews" style="margin-bottom:3rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 1.25rem;">2. 15 家机场逐一技术拆解</h2>
+        {CC_REVIEWS.map((p) => (
+          <article id={`brand-${p.slug}`} style="border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;background:#fff;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.6rem;">
+              <h3 style="margin:0;font-size:1.18rem;">#{p.rank} {p.name}</h3>
+              <span style="font-size:0.8rem;background:#F1F5F9;color:var(--muted);padding:0.2rem 0.6rem;border-radius:6px;">{p.line} · {p.founded}开业</span>
+            </div>
+            <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.85rem;font-size:0.84rem;color:var(--accent);font-weight:600;margin-bottom:0.9rem;">
+              {p.metricsBar}
+            </div>
+            {p.rank === 1 && (
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+                <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">年付特惠 ¥96/年</span>
+                <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">性价比包 ¥19.88/月</span>
+                <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">不限时小包 ¥99</span>
+                <button type="button" onclick="navigator.clipboard?.writeText('sx0077');this.textContent='已复制 sx0077';" style="font-size:0.78rem;border:1px solid var(--accent);background:#F0F9FF;color:var(--accent);padding:0.15rem 0.6rem;border-radius:999px;cursor:pointer;">复制 8 折券 sx0077</button>
+              </div>
+            )}
+            <p style="margin:0 0 0.75rem;">{p.p1}</p>
+            <p style="margin:0 0 1rem;color:var(--muted);">{p.p2}</p>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              <a href={`/go/p-${p.rank}`} rel="nofollow sponsored noopener noreferrer" target="_blank" style="background:var(--accent);color:#fff;padding:0.45rem 1rem;border-radius:8px;font-size:0.86rem;font-weight:600;">前往 {p.name} 官网 →</a>
+              <a href={`/articles/${p.slug}-speedtest-2027/`} style="font-size:0.86rem;color:var(--muted);">查看完整测速报告</a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section id="sec-tech" style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 0.85rem;">3. 线路底层科普：BGP 中转、IEPL 专线与原生 IP 解锁原理</h2>
+        <p>在挑选机场时，理解底层传输架构能帮你避开绝大多数营销话术。最基础的是「公网直连」，即本地设备直接与海外 VPS 建立加密连接。由于国内三大运营商在晚高峰对国际公网出口实施动态 QoS 限速，直连线路往往在晚上八点后出现严重丢包，单线程速度跌破 5Mbps，仅适合极轻度网页检索。</p>
+        <p>进阶方案是「国内 BGP 多线中转」。服务商在国内（如广州、上海、北京）租用多线 BGP 机房作为入口，先由国内入口接收用户的加密数据包，再通过优化后的国际带宽转发至海外落地节点。BGP 中转有效解决了移动、联通、电信跨网绕行问题，性价比极高，但遇到骨干网大规模波动时仍可能受到一定波及。</p>
+        <p>最高规格则是「IPLC / IEPL 内网专线」。专线通过运营商级物理内网直接跨越边境，完全绕开拥堵的国际公网出口与防火墙干扰，因此晚高峰丢包率可以控制在 0.5% 以下，延迟抖动极小。至于「原生 IP 解锁」，它指的是落地服务器的 IP 地址在海外流媒体（Netflix、Disney+）与 AI 平台（ChatGPT、Claude）数据库中被识别为当地真实宽带或合规商宽，从而不会触发地区封锁或频繁的人机验证。</p>
+      </section>
+
+      <section id="sec-faq" style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem;margin:0 0 0.85rem;">4. 测速与分流实战 FAQ</h2>
+        <h3 style="font-size:1.05rem;">为什么面板延迟很低，但看视频依然卡顿？</h3>
+        <p style="color:var(--muted);">面板显示的 Ping 值仅代表 ICMP 或 TCP 握手耗时，不代表真实可用带宽。部分超售严重的节点虽然延迟只有 40ms，但出口带宽已被占满，实际下载速度不足 5Mbps。建议以 Speedtest 单线程测速与 4K 视频起播缓冲为准。</p>
+        <h3 style="font-size:1.05rem;">开启全局模式和规则模式有什么区别？</h3>
+        <p style="color:var(--muted);">全局模式下所有国内网站、网盘和系统更新流量都会绕道海外服务器再回传，不仅严重拖慢国内访问速度，还会浪费大量机场流量。日常使用务必保持在「规则模式（Rule）」，让国内直连、海外走代理。</p>
+        <h3 style="font-size:1.05rem;">终端命令行（Git / Docker）不走代理怎么办？</h3>
+        <p style="color:var(--muted);">命令行工具默认不读取系统的 HTTP 代理设置，建议在 Clash Verge Rev 中开启「TUN 模式」并安装服务模式，即可在底层接管全部终端流量。</p>
+        <h3 style="font-size:1.05rem;">如何判断一个节点是否真的走了 IEPL 专线？</h3>
+        <p style="color:var(--muted);">最直接的方法是观察晚高峰（20:00-23:00）的连续 100 次 ICMP/TCPing 抖动率与路由追踪（Traceroute）。普通公网直连或低价中转在晚高峰会出现明显的跳点丢包和 30ms 以上的延迟波动，而真正的 IEPL/IPLC 专线由于不经过公网国际出口，晚高峰的延迟曲线几乎是一条直线，抖动通常控制在 1-3ms 以内，且单线程测速不会因为骨干网拥堵而断崖式下跌。</p>
+        <h3 style="font-size:1.05rem;">为什么同一个机场的香港节点和美国节点速度差异很大？</h3>
+        <p style="color:var(--muted);">物理距离决定了基础往返延迟（RTT）：国内到香港的物理延迟通常在 15-45ms，而到美西（洛杉矶/圣何塞）则在 130-160ms。根据 TCP 拥塞控制与 BDP（带宽延迟积）原理，高延迟链路在单线程传输下更容易受到轻微丢包的影响，因此看 4K 视频或下载大文件时，优先选择香港、台湾、日本、新加坡等亚太近距离节点；只有需要特定美区流媒体或服务时再切换至美西节点。</p>
+        <h3 style="font-size:1.05rem;">多设备同时在线会被机场封号吗？</h3>
+        <p style="color:var(--muted);">绝大多数商业机场在套餐说明中都会明确标注「同时在线设备数」或「限制同时在线 IP 数」。如果您在手机、电脑、平板上同时连接同一个机场，只要在同一个局域网（同一出口 IP）下，通常只计为 1 个 IP；但如果您在公司、家里、手机蜂窝网络同时挂着，或者把订阅链接分享给朋友使用，触发了风控系统的多 IP 并发限制，轻则暂时断流，重则直接封禁账号且不予退款。建议家庭共享或工作室场景优先选择明确标注不限设备数的高阶套餐。</p>
+        <h3 style="font-size:1.05rem;">测速结果中的「晚高峰丢包率」为什么比峰值带宽更重要？</h3>
+        <p style="color:var(--muted);">很多用户在测速时只看最高下载速度（例如 500Mbps），但实际体验中，2% 以上的晚高峰丢包率会直接导致 TCP 重传风暴，表现为网页图片加载转圈、视频缓冲卡顿、SSH 终端频繁断线以及游戏延迟暴涨。相比之下，一条带宽 100Mbps 但晚高峰 0% 丢包的 IEPL 专线，日常流畅度远胜于带宽 1000Mbps 却伴随 5% 丢包的普通公网中转。</p>
+      </section>
+
+      <section id="sec-posts">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem;">
+          <h2 style="font-size:1.3rem;margin:0;">5. 精选测速报告</h2>
+          <a href="/reviews/" style="color:var(--accent);font-size:0.88rem;">查看全部评测 →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
+          {featuredPosts.map((post) => (
+            <article style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.2rem;">
+              <h3 style="margin:0 0 0.4rem;font-size:1rem;"><a href={`/articles/${post.id}/`}>{post.data.title}</a></h3>
+              <p style="margin:0;color:var(--muted);font-size:0.86rem;">{post.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <aside style="position:sticky;top:1.5rem;">
+      <div style="border:1px solid var(--border);border-radius:12px;padding:1.25rem;background:#fff;margin-bottom:1.25rem;">
+        <div style="font-size:0.8rem;color:var(--muted);font-weight:600;margin-bottom:0.6rem;">本页目录</div>
+        <nav id="cc-toc" style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.88rem;">
+          <a href="#sec-intro">测速方法论导语</a>
+          <a href="#sec-table">15 家晚高峰总表</a>
+          <a href="#sec-reviews">15 家逐一技术拆解</a>
+          <a href="#sec-tech">线路底层科普</a>
+          <a href="#sec-faq">测速与分流 FAQ</a>
+          <a href="#sec-posts">精选测速报告</a>
+        </nav>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:12px;padding:1.25rem;background:#F8FAFC;">
+        <div style="font-size:0.8rem;color:var(--accent);font-weight:600;margin-bottom:0.6rem;">Top 3 速览</div>
+        {CC_REVIEWS.slice(0, 3).map((p) => (
+          <div style="padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.86rem;">
+            <a href={`#brand-${p.slug}`} style="font-weight:600;">#{p.rank} {p.name}</a>
+            <div style="color:var(--muted);font-size:0.8rem;">{p.bw} · {p.monthly}</div>
+          </div>
+        ))}
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const links = Array.from(document.querySelectorAll('#cc-toc a'));
+      const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        let cur = secs[0];
+        for (const s of secs) {
+          if (s.getBoundingClientRect().top <= 120) cur = s;
+        }
+        links.forEach((a) => {
+          a.style.color = a.getAttribute('href') === '#' + cur?.id ? 'var(--accent)' : 'var(--muted)';
+          a.style.fontWeight = a.getAttribute('href') === '#' + cur?.id ? '600' : '400';
+        });
+      }, { passive: true });
+    })();
+  </script>
+</BaseLayout>

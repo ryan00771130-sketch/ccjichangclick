@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../site.config';
+
+const speedTools = [
+  { name: 'Speedtest by Ookla', url: 'https://www.speedtest.net', desc: '全球最权威带宽测速平台，支持切换 Single（单线程）测试真实 4K 起播吞吐。' },
+  { name: 'Fast.com (Netflix)', url: 'https://fast.com', desc: 'Netflix 官方测速工具，直接反映节点访问海外流媒体 CDN 的真实速率。' },
+  { name: 'Cloudflare Speed Test', url: 'https://speed.cloudflare.com', desc: '全面展示延迟、抖动（Jitter）与丢包率（Packet Loss），排查晚高峰卡顿必备。' },
+  { name: 'LibreSpeed', url: 'https://librespeed.org', desc: '开源无广告轻量测速工具，支持多节点并发与实时 Ping 曲线。' },
+  { name: 'nPerf', url: 'https://www.nperf.com', desc: '综合测试下载/上传速度、网页浏览加载耗时与流媒体播放质量。' },
+];
+
+const dnsTools = [
+  { name: 'BrowserLeaks DNS', url: 'https://browserleaks.com/dns', desc: '深度检测本地运营商 DNS 是否意外泄漏，确保代理分流完全生效。' },
+  { name: 'DNSLeakTest', url: 'https://www.dnsleaktest.com', desc: '经典 DNS 泄漏测试，提供 Standard 与 Extended 两种深度扫描模式。' },
+  { name: 'IPLeak.net', url: 'https://ipleak.net', desc: '同时检测 IPv4/IPv6、WebRTC 与 DNS 泄漏情况，隐私自查一站搞定。' },
+  { name: 'Ping0.cc', url: 'https://ping0.cc', desc: '检测当前落地 IP 纯净度、ASN 类型（原生住宅/机房）与 AI 风控评分。' },
+  { name: 'IPinfo.io', url: 'https://ipinfo.io', desc: '查询出口 IP 所属运营商、地理位置与是否被标记为代理/VPN。' },
+  { name: 'IP.SB', url: 'https://ip.sb', desc: '极简秒开 IP 查询工具，快速核对当前节点出口国家与 IPv6 状态。' },
+];
+---
+
+<BaseLayout
+  title={`测速工具：2027主流测速、DNS泄漏与IP纯净度检测导航 - ${SITE_CONFIG.name}`}
+  description="CC机场测速站收录市面上主流带宽测速（Speedtest、Fast.com、Cloudflare）与DNS泄漏/IP纯净度检测工具（BrowserLeaks、DNSLeakTest、Ping0、IPLeak）。"
+>
+  <main style="max-width:1100px;margin:0 auto;padding:4.5rem 1.25rem 4rem;">
+    <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+      <a href="/" style="color:var(--muted);">首页</a> › <span>测速工具</span>
+    </nav>
+
+    <header style="margin-bottom:2rem;">
+      <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;">2027 主流测速与 DNS 泄漏检测工具大全</h1>
+      <p style="color:var(--muted);margin:0;max-width:760px;line-height:1.7;">
+        收录市面上主流的带宽测速平台、DNS 泄漏排查与 IP 纯净度检测工具，点击即可直达对应官网进行自测。
+      </p>
+    </header>
+
+    <h2 style="font-size:1.3rem;font-weight:700;margin:0 0 1rem;">一、主流带宽与延迟测速工具</h2>
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-bottom:2.5rem;">
+      {speedTools.map((t) => (
+        <a href={t.url} target="_blank" rel="noopener noreferrer" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:block;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <strong style="font-size:1.05rem;color:var(--text);">{t.name}</strong>
+            <span style="font-size:0.8rem;color:var(--accent);font-weight:600;">访问 ↗</span>
+          </div>
+          <p style="font-size:0.87rem;color:var(--muted);line-height:1.65;margin:0;">{t.desc}</p>
+        </a>
+      ))}
+    </section>
+
+    <h2 style="font-size:1.3rem;font-weight:700;margin:0 0 1rem;">二、DNS 泄漏与 IP 纯净度检测工具</h2>
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
+      {dnsTools.map((t) => (
+        <a href={t.url} target="_blank" rel="noopener noreferrer" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:block;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+            <strong style="font-size:1.05rem;color:var(--text);">{t.name}</strong>
+            <span style="font-size:0.8rem;color:var(--accent);font-weight:600;">检测 ↗</span>
+          </div>
+          <p style="font-size:0.87rem;color:var(--muted);line-height:1.65;margin:0;">{t.desc}</p>
+        </a>
+      ))}
+    </section>
+  </main>
+</BaseLayout>
